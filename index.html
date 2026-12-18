@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Annas Iqwal Perkasa — Portfolio</title>
+  <style>
+    :root {
+      --bg-main: #0e1214;
+      --bg-card: #161c20;
+      --bg-nav: rgba(14, 18, 20, 0.92);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-dark: #134e4a;
+      --border: #263138;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      cursor: pointer;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: #0e1214;
+    }
+
+    /* Layout Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(45, 212, 191, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin-bottom: 2.25rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0e1214;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    /* Cards Grid (Projects & Skills) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Timeline (Journey) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-left: 2px solid var(--border);
+      padding-left: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.875rem;
+      top: 0.45rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      margin: 0.15rem 0;
+    }
+
+    .timeline-item p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Footer / Contact */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">AI.</a>
+      <div class="nav-links">
+        <a href="#projects" data-en="Projects" data-id="Proyek">Projects</a>
+        <a href="#skills" data-en="Skills" data-id="Keahlian">Skills</a>
+        <a href="#journey" data-en="Journey" data-id="Perjalanan">Journey</a>
+        <a href="#contact" data-en="Contact" data-id="Kontak">Contact</a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-id" onclick="setLang('id')">ID</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="badge" data-en="Open to Work · Media & Communication" data-id="Terbuka untuk Kerja · Media & Komunikasi">
+        Open to Work · Media & Communication
+      </div>
+      <h1 data-en="Turning ideas into <span>stories.</span>" data-id="Mengubah gagasan menjadi <span>cerita.</span>">
+        Turning ideas into <span>stories.</span>
+      </h1>
+      <p data-en="Hi, I'm Annas Iqwal Perkasa, a Communication & Broadcasting graduate from UIN Sunan Kalijaga Yogyakarta. I work across content strategy, video and audio editing, mobile photography, and copywriting using tools like Shotcut, VSDC, Audacity, and Snapseed."
+         data-id="Halo, saya Annas Iqwal Perkasa, lulusan Komunikasi Penyiaran Islam dari UIN Sunan Kalijaga Yogyakarta. Saya fokus pada strategi konten, penyuntingan video dan audio, fotografi mobile, serta penulisan naskah menggunakan Shotcut, VSDC, Audacity, dan Snapseed.">
+        Hi, I'm Annas Iqwal Perkasa, a Communication & Broadcasting graduate from UIN Sunan Kalijaga Yogyakarta. I work across content strategy, video and audio editing, mobile photography, and copywriting using tools like Shotcut, VSDC, Audacity, and Snapseed.
+      </p>
+      <div class="cta-group">
+        <a href="#projects" class="btn btn-primary" data-en="View Projects" data-id="Lihat Proyek">View Projects</a>
+        <a href="#contact" class="btn btn-secondary" data-en="Contact Me" data-id="Hubungi Saya">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+      <h2 data-en="Selected Projects" data-id="Proyek Pilihan">Selected Projects</h2>
+      <p class="section-desc" data-en="Replace these placeholders with your actual work links (YouTube, Instagram, Google Drive, or Blog)."
+         data-id="Ganti penanda sementara ini dengan tautan karya aslimu (YouTube, Instagram, Google Drive, atau Blog).">
+        Replace these placeholders with your actual work links (YouTube, Instagram, Google Drive, or Blog).
+      </p>
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="card">
+          <span class="card-tag">Video / Reels</span>
+          <h3 data-en="[Project Title 1]" data-id="[Judul Proyek 1]">[Project Title 1]</h3>
+          <p data-en="Short description of the video production, scriptwriting, and editing process."
+             data-id="Deskripsi singkat mengenai produksi video, penulisan naskah, dan proses penyuntingan.">
+            Short description of the video production, scriptwriting, and editing process.
+          </p>
+          <a href="#" class="card-link" target="_blank" rel="noopener" data-en="View Work →" data-id="Lihat Karya →">View Work →</a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <span class="card-tag">Photography</span>
+          <h3 data-en="[Project Title 2]" data-id="[Judul Proyek 2]">[Project Title 2]</h3>
+          <p data-en="Short description of the photography series, composition approach, and editing."
+             data-id="Deskripsi singkat mengenai seri fotografi, pendekatan komposisi, dan penyuntingan.">
+            Short description of the photography series, composition approach, and editing.
+          </p>
+          <a href="#" class="card-link" target="_blank" rel="noopener" data-en="View Gallery →" data-id="Lihat Galeri →">View Gallery →</a>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <span class="card-tag">Audio / Writing</span>
+          <h3 data-en="[Project Title 3]" data-id="[Judul Proyek 3]">[Project Title 3]</h3>
+          <p data-en="Short description of voiceover, podcast, script, or published essays."
+             data-id="Deskripsi singkat mengenai pengisian suara, siniar, naskah, atau esai yang dipublikasikan.">
+            Short description of voiceover, podcast, script, or published essays.
+          </p>
+          <a href="#" class="card-link" target="_blank" rel="noopener" data-en="Read / Listen →" data-id="Baca / Dengarkan →">Read / Listen →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <h2 data-en="Skills & Tools" data-id="Keahlian & Alat">Skills & Tools</h2>
+      <p class="section-desc" data-en="Core competencies and software used in daily workflows."
+         data-id="Kompetensi utama dan perangkat lunak yang digunakan dalam pekerjaan.">
+        Core competencies and software used in daily workflows.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3 data-en="Media Production" data-id="Produksi Media">Media Production</h3>
+          <p>Shotcut, VSDC Free Video Editor, Audacity, Ocenaudio, Snapseed</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Strategy & Writing" data-id="Strategi & Penulisan">Strategy & Writing</h3>
+          <p data-en="Copywriting, Scriptwriting, YouTube Content Strategy, Social Media Analysis"
+             data-id="Copywriting, Penulisan Naskah, Strategi Konten YouTube, Analisis Media Sosial">
+            Copywriting, Scriptwriting, YouTube Content Strategy, Social Media Analysis
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY SECTION -->
+    <section id="journey">
+      <h2 data-en="Journey" data-id="Perjalanan">Journey</h2>
+      <p class="section-desc" data-en="Education and key experience." data-id="Pendidikan dan pengalaman utama.">
+        Education and key experience.
+      </p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2021 – 2025</div>
+          <h3 data-en="Bachelor of Social Sciences (Communication & Broadcasting)" data-id="S1 Komunikasi Penyiaran Islam">
+            Bachelor of Social Sciences (Communication & Broadcasting)
+          </h3>
+          <p>UIN Sunan Kalijaga Yogyakarta</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">[GANTI_TAHUN]</div>
+          <h3 data-en="Social Media Strategist & Analyst (Internship)" data-id="Social Media Strategist & Analyst (Magang)">
+            Social Media Strategist & Analyst (Internship)
+          </h3>
+          <p data-en="Managed YouTube content strategy and performance analysis for an education-focused NGO."
+             data-id="Mengelola strategi konten YouTube dan analisis performa untuk organisasi non-pemerintah bidang pendidikan.">
+            Managed YouTube content strategy and performance analysis for an education-focused NGO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2 data-en="Contact" data-id="Kontak">Contact</h2>
+      <p class="section-desc" data-en="Available for administration, marketing, communications, and content production roles."
+         data-id="Tersedia untuk peran administrasi, pemasaran, komunikasi, dan produksi konten.">
+        Available for administration, marketing, communications, and content production roles.
+      </p>
+      <div class="cta-group">
+        <a href="mailto:emailkamu@example.com" class="btn btn-primary">Email</a>
+        <a href="https://linkedin.com/in/usernamekamu" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://instagram.com/usernamekamu" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Annas Iqwal Perkasa. Built with HTML & GitHub Pages.</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>

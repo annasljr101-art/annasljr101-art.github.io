@@ -242,6 +242,24 @@
       text-decoration: underline;
     }
 
+    /* Journey Groups & Colored Emblems */
+    .journey-group {
+      margin-bottom: 2.5rem;
+    }
+
+    .journey-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .journey-group-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
     .timeline {
       display: flex;
       flex-direction: column;
@@ -258,12 +276,44 @@
       content: "";
       position: absolute;
       left: -1.875rem;
-      top: 0.45rem;
+      top: 0.55rem;
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background-color: var(--accent);
     }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.25rem;
+    }
+
+    .emblem {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .emblem svg {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+    }
+
+    .emblem-school { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .emblem-training { background: linear-gradient(135deg, #d97706, #fbbf24); }
+    .emblem-internship { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .emblem-work { background: linear-gradient(135deg, #059669, #34d399); }
+    .emblem-volunteer { background: linear-gradient(135deg, #e11d48, #fb7185); }
+    .emblem-org { background: linear-gradient(135deg, #ea580c, #fb923c); }
 
     .timeline-date {
       font-size: 0.85rem;
@@ -279,6 +329,38 @@
     .timeline-item p {
       color: var(--text-secondary);
       font-size: 0.95rem;
+    }
+
+    /* Social Icon Buttons */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
     }
 
     footer {
@@ -344,12 +426,12 @@
       <div class="grid">
         <article class="card">
           <span class="card-tag">Video / YouTube</span>
-          <h3 data-en="Kalijaga.co Internship Video Playlist" data-id="Playlist Video Magang Kalijaga.co">Kalijaga.co Internship Video Playlist</h3>
-          <p data-en="A curated playlist of 4 videos produced during my Content Creator Internship at Kalijaga.co (November 2023), covering campus life, politics, and public discourse."
+          <h3 data-en="Kalijaga.co Internship Videos" data-id="Video Magang Kalijaga.co">Kalijaga.co Internship Videos</h3>
+          <p data-en="A curated set of 4 videos produced during my Content Creator Internship at Kalijaga.co (November 2023), covering campus life, politics, and public discourse."
              data-id="Kumpulan 4 video yang diproduksi selama magang sebagai Content Creator Intern di Kalijaga.co (November 2023), membahas isu kampus, politik, dan wacana publik.">
-            A curated playlist of 4 videos produced during my Content Creator Internship at Kalijaga.co (November 2023), covering campus life, politics, and public discourse.
+            A curated set of 4 videos produced during my Content Creator Internship at Kalijaga.co (November 2023), covering campus life, politics, and public discourse.
           </p>
-          <a href="https://youtube.com/playlist?list=PLls5251w2sW08ohWWC39MUn5DwMsgPwQX&si=bl1f-biNInKJ17HF" class="card-link" target="_blank" rel="noopener" data-en="Watch Playlist (4 Videos) →" data-id="Tonton Playlist (4 Video) →">Watch Playlist (4 Videos) →</a>
+          <a href="https://youtube.com/playlist?list=PLls5251w2sW08ohWWC39MUn5DwMsgPwQX&si=bl1f-biNInKJ17HF" class="card-link" target="_blank" rel="noopener" data-en="Watch 4 Videos →" data-id="Tonton 4 Video →">Watch 4 Videos →</a>
         </article>
 
         <article class="card">
@@ -397,26 +479,62 @@
 
     <section id="journey">
       <h2 data-en="Journey" data-id="Perjalanan">Journey</h2>
-      <p class="section-desc" data-en="Education and key experience." data-id="Pendidikan dan pengalaman utama.">
-        Education and key experience.
+      <p class="section-desc" data-en="Separated into learning tracks and hands-on experience."
+         data-id="Dipisahkan antara jalur belajar dan pengalaman praktik.">
+        Separated into learning tracks and hands-on experience.
       </p>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2021 – 2025</div>
-          <h3 data-en="Bachelor of Social Sciences (Communication & Broadcasting)" data-id="S1 Komunikasi Penyiaran Islam">
-            Bachelor of Social Sciences (Communication & Broadcasting)
-          </h3>
-          <p>UIN Sunan Kalijaga Yogyakarta</p>
+
+      <div class="journey-group">
+        <h3 class="journey-group-title" data-en="Learning, School & Training" data-id="Belajar, Sekolah & Pelatihan">
+          Learning, School & Training
+        </h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="emblem emblem-school" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
+              </span>
+              <span class="timeline-date">2021 – 2025</span>
+            </div>
+            <h3 data-en="Bachelor of Social Sciences (Communication & Broadcasting)" data-id="S1 Komunikasi Penyiaran Islam">
+              Bachelor of Social Sciences (Communication & Broadcasting)
+            </h3>
+            <p>UIN Sunan Kalijaga Yogyakarta</p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="emblem emblem-school" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
+              </span>
+              <span class="timeline-date" data-en="High School" data-id="SMA">High School</span>
+            </div>
+            <h3 data-en="Senior High School" data-id="Sekolah Menengah Atas">Senior High School</h3>
+            <p>SMA N 1 Kutowinangun</p>
+          </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-date">November 2023</div>
-          <h3 data-en="Content Creator Intern" data-id="Content Creator Intern (Magang)">
-            Content Creator Intern
-          </h3>
-          <p data-en="Kalijaga.co — Produced video content covering campus and public discourse issues (4 published videos)."
-             data-id="Kalijaga.co — Memproduksi konten video bertema isu kampus dan wacana publik (4 video terpublikasi).">
-            Kalijaga.co — Produced video content covering campus and public discourse issues (4 published videos).
-          </p>
+      </div>
+
+      <div class="journey-group">
+        <h3 class="journey-group-title" data-en="Internship, Work, Volunteering & Organizations" data-id="Magang, Kerja, Volunteer & Organisasi">
+          Internship, Work, Volunteering & Organizations
+        </h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-head">
+              <span class="emblem emblem-internship" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M10 4h4a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v3H2v-3a2 2 0 0 1 2-2h4V6a2 2 0 0 1 2-2zm0 4h4V6h-4v2zm-8 7h20v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4z"/></svg>
+              </span>
+              <span class="timeline-date">November 2023</span>
+            </div>
+            <h3 data-en="Content Creator Intern" data-id="Content Creator Intern (Magang)">
+              Content Creator Intern
+            </h3>
+            <p data-en="Kalijaga.co — Produced video content covering campus and public discourse issues (4 published videos)."
+               data-id="Kalijaga.co — Memproduksi konten video bertema isu kampus dan wacana publik (4 video terpublikasi).">
+              Kalijaga.co — Produced video content covering campus and public discourse issues (4 published videos).
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -427,10 +545,28 @@
          data-id="Tersedia untuk peran administrasi, pemasaran, komunikasi, dan produksi konten.">
         Available for administration, marketing, communications, and content production roles.
       </p>
-      <div class="cta-group">
-        <a href="mailto:annas.iqwal@example.com" class="btn btn-primary">Email</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
+      <div class="social-links">
+        <!-- Gmail -->
+        <a href="mailto:annasljr101@gmail.com"
+           class="social-btn"
+           aria-label="Gmail"
+           title="Gmail — annasljr101@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/>
+          </svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/annas-iqwal-perkasa-bb5710211/"
+           class="social-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn"
+           title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
       </div>
     </section>
   </main>
